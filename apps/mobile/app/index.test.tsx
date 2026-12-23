@@ -4,10 +4,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ChartScreen from './index';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-vi.mock('@react-native-async-storage/async-storage', () => ({ default: { getItem: vi.fn().mockResolvedValue(null), setItem: vi.fn().mockResolvedValue(undefined) } }));
+const { storedValues } = vi.hoisted(() => ({ storedValues: new Map<string, string>() }));
+vi.mock('@react-native-async-storage/async-storage', () => ({ default: { getItem: vi.fn(async (key: string) => storedValues.get(key) ?? null), setItem: vi.fn(async (key: string, value: string) => { storedValues.set(key, value); }) } }));
 
 describe('mobile public chart', () => {
   it('renders the honest empty state and retains the selected language', async () => {
+    storedValues.clear();
     render(<ChartScreen />);
     expect(screen.getByText('No chart entries yet')).toBeTruthy();
     expect(screen.getByText('The first official chart has not been published yet.')).toBeTruthy();
@@ -15,5 +17,7 @@ describe('mobile public chart', () => {
     fireEvent.click(screen.getByText('Ndebele'));
     expect(await screen.findByText('Akukabi lengoma eshadini')).toBeTruthy();
     await waitFor(() => expect(AsyncStorage.setItem).toHaveBeenCalledWith('zana.language', 'nd'));
+    render(<ChartScreen />);
+    expect(await screen.findByText('Akukabi lengoma eshadini')).toBeTruthy();
   });
 });
