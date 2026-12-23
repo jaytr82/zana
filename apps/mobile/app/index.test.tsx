@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { storedValues } = vi.hoisted(() => ({ storedValues: new Map<string, string>() }));
 vi.mock('@react-native-async-storage/async-storage', () => ({ default: { getItem: vi.fn(async (key: string) => storedValues.get(key) ?? null), setItem: vi.fn(async (key: string, value: string) => { storedValues.set(key, value); }) } }));
+vi.mock('expo-router', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe('mobile public chart', () => {
   it('renders the honest empty state and retains the selected language', async () => {

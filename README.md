@@ -15,13 +15,15 @@ pnpm dev:web
 pnpm dev:mobile
 ```
 
-The website is available at `http://localhost:3000` and the chart also has the `/chart` route. Expo can open the app on Android, iOS, or web using its interactive prompts, or use `pnpm --filter @zana/mobile android`, `ios`, or `web`.
+The website is available at `http://localhost:3000`, the chart also has the `/chart` route, and account access is at `/account`. Expo can open the app on Android, iOS, or web using its interactive prompts, or use `pnpm --filter @zana/mobile android`, `ios`, or `web`.
 
 ## Supabase environment
 
-The public chart currently has no backend dependency. When Supabase is configured, copy `.env.example` to `.env.local` and provide the project URL and public anon/publishable key. These public values are intended for client use and do not grant administrative access. Never put a Supabase service-role key or other private credential in a `NEXT_PUBLIC_` variable or committed file. Add server-only secrets to the deployment environment, not source control.
+Authentication requires a Supabase project. Copy `.env.example` to `.env.local` and set the web `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`, plus the matching `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` for Expo. The anon key is public and subject to RLS; never put a Supabase service-role key or other private credential in a `NEXT_PUBLIC_`/`EXPO_PUBLIC_` variable or committed file. Add server-only secrets to the deployment environment, not source control.
 
-Validate configuration with `pnpm check:env`. It succeeds when both values are unset (the chart does not yet use Supabase), and exits with an actionable error if only one is set or the URL is invalid. CI checks the example file and does not need credentials.
+Run `supabase start` and `supabase db reset` to apply the committed migration locally. The profile table enables row-level security and restricts authenticated reads/writes to the signed-in user's own row. Web server routes verify claims using the request's Supabase session; client navigation is only a presentation aid. The account UI supports email/password, SMS OTP, Google, and Apple. Enable email and phone providers in Supabase Auth, configure SMS delivery, and add Google/Apple OAuth credentials in the Supabase dashboard. Add the web origin and `zana://auth/callback` to the project's allowed redirect URLs. Google and Apple sign-in remain unavailable until those provider credentials are configured.
+
+Validate configuration with `pnpm check:env`. It succeeds when each platform's URL and key are both unset, and exits with an actionable error if a pair is incomplete or a configured URL is invalid. CI checks the example file and does not need credentials.
 
 ## Checks
 

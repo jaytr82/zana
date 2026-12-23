@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { languageNames, languages, languageStorageKey, messages, type Language } from '@zana/core';
 
 export default function ChartScreen() {
+  const router = useRouter();
   const [language, setLanguage] = useState<Language>('en');
   const [chooserOpen, setChooserOpen] = useState(false);
   useEffect(() => { AsyncStorage.getItem(languageStorageKey).then((saved) => { if (languages.some((item) => item === saved)) setLanguage(saved as Language); }).catch(() => undefined); }, []);
@@ -11,7 +13,7 @@ export default function ChartScreen() {
   async function selectLanguage(next: Language) { setLanguage(next); setChooserOpen(false); try { await AsyncStorage.setItem(languageStorageKey, next); } catch { /* Current selection remains available for this session. */ } }
 
   return <ScrollView contentContainerStyle={styles.shell}>
-    <View style={styles.header}><Text style={styles.brand}>ZANA<Text style={styles.brandNumber}> 100</Text></Text><Pressable accessibilityRole="button" accessibilityLabel={text.language} onPress={() => setChooserOpen(!chooserOpen)} style={styles.language}><Text style={styles.languageText}>{languageNames[language]}⌄</Text></Pressable></View>
+    <View style={styles.header}><Text style={styles.brand}>ZANA<Text style={styles.brandNumber}> 100</Text></Text><View style={{ flexDirection: 'row', alignItems: 'center' }}><Pressable accessibilityRole="button" onPress={() => router.push('/account')} style={styles.language}><Text style={styles.languageText}>{text.account}</Text></Pressable><Pressable accessibilityRole="button" accessibilityLabel={text.language} onPress={() => setChooserOpen(!chooserOpen)} style={styles.language}><Text style={styles.languageText}>{languageNames[language]}⌄</Text></Pressable></View></View>
     {chooserOpen && <View style={styles.options}>{languages.map((item) => <Pressable key={item} onPress={() => selectLanguage(item)} style={styles.option}><Text style={styles.optionText}>{languageNames[item]}</Text></Pressable>)}</View>}
     <View style={styles.intro}><Text style={styles.eyebrow}>ZIMBABWEAN MUSIC · OFFICIAL CHART</Text><Text style={styles.title}>{text.title}</Text><Text style={styles.lede}>{text.unpublished}</Text></View>
     <View accessibilityLiveRegion="polite" style={styles.empty}><View style={styles.disc}><Text style={styles.discText}>Z</Text></View><Text style={styles.emptyTitle}>{text.emptyTitle}</Text><Text style={styles.emptyBody}>{text.emptyBody}</Text></View>

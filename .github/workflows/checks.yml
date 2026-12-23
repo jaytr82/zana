@@ -14,9 +14,15 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.122.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:env -- --check-example
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm --filter @zana/mobile exec expo export --platform android --platform ios
+      - run: supabase start
+      - run: supabase db reset
+      - run: supabase test db --local
