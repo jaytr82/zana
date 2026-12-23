@@ -21,7 +21,7 @@ The website is available at `http://localhost:3000` and the chart also has the `
 
 The public chart currently has no backend dependency. When Supabase is configured, copy `.env.example` to `.env.local` and provide the project URL and public anon/publishable key. These public values are intended for client use and do not grant administrative access. Never put a Supabase service-role key or other private credential in a `NEXT_PUBLIC_` variable or committed file. Add server-only secrets to the deployment environment, not source control.
 
-Validate configuration with `pnpm check:env`. It exits with an actionable error if either value is missing or the URL is invalid. CI checks the example file with harmless placeholder values and does not need production credentials.
+Validate configuration with `pnpm check:env`. It succeeds when both values are unset (the chart does not yet use Supabase), and exits with an actionable error if only one is set or the URL is invalid. CI checks the example file and does not need credentials.
 
 ## Checks
 

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 
 const required = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY'];
-const missing = required.filter((key) => !process.env[key]?.trim());
-if (missing.length) {
-  console.error(`Missing required environment variables: ${missing.join(', ')}`);
+const configured = required.filter((key) => process.env[key]?.trim());
+if (configured.length > 0 && configured.length < required.length) {
+  console.error(`Supabase configuration is incomplete. Set both ${required.join(' and ')} or leave both unset.`);
   process.exitCode = 1;
-} else {
+} else if (configured.length === required.length) {
   try {
     const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
     if (url.protocol !== 'https:' && url.hostname !== 'localhost') throw new Error();

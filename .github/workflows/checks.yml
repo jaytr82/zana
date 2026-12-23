@@ -16,9 +16,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:env -- --check-example
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-not-a-secret
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

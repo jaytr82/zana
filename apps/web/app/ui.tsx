@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { languageNames, languages, messages, readLanguage, saveLanguage, type Language } from '@zana/core';
 
 export function ChartHome() {
