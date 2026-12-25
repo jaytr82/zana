@@ -10,9 +10,6 @@ const mocks = vi.hoisted(() => ({
   onAuthStateChange: vi.fn(),
   signInWithPassword: vi.fn(),
   signUp: vi.fn(),
-  signInWithOtp: vi.fn(),
-  verifyOtp: vi.fn(),
-  signInWithOAuth: vi.fn(),
   signOut: vi.fn(),
   unsubscribe: vi.fn(),
 }));
@@ -29,8 +26,6 @@ describe('web account', () => {
     mocks.onAuthStateChange.mockImplementation((listener) => { mocks.listener = listener; return { data: { subscription: { unsubscribe: mocks.unsubscribe } } }; });
     mocks.signInWithPassword.mockResolvedValue({ error: null });
     mocks.signUp.mockResolvedValue({ data: { session: null }, error: null });
-    mocks.signInWithOtp.mockResolvedValue({ error: null });
-    mocks.verifyOtp.mockResolvedValue({ error: null });
   });
 
   it('shows a localized rejected-credentials message', async () => {
@@ -39,7 +34,7 @@ describe('web account', () => {
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'listener@example.com' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'incorrect-password' } });
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect((await screen.findByRole('alert')).textContent).toBe('The email, phone number, password, or code was not accepted.');
+    expect((await screen.findByRole('alert')).textContent).toBe('The email or password was not accepted.');
   });
 
   it('creates an account and explains email confirmation when the provider requires it', async () => {
@@ -60,20 +55,12 @@ describe('web account', () => {
     await waitFor(() => expect(screen.getByLabelText('Email')).toBeTruthy());
   });
 
-  it('requests and verifies a phone code', async () => {
+  it('offers email and password as the available account methods', () => {
     render(<AccountPage />);
-    fireEvent.change(screen.getByLabelText('Phone number'), { target: { value: '+263771234567' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Send phone code' }));
-    expect(await screen.findByText('A verification code has been sent.')).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('Verification code'), { target: { value: '123456' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Verify code' }));
-    await waitFor(() => expect(mocks.verifyOtp).toHaveBeenCalledWith({ phone: '+263771234567', token: '123456', type: 'sms' }));
-  });
-
-  it('starts provider sign-in through the configured Supabase OAuth contract', async () => {
-    mocks.signInWithOAuth.mockResolvedValue({ data: { url: 'https://supabase.example/auth/v1/authorize?provider=google' }, error: null });
-    render(<AccountPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Continue with Google' }));
-    await waitFor(() => expect(mocks.signInWithOAuth).toHaveBeenCalledWith({ provider: 'google', options: { redirectTo: `${window.location.origin}/auth/callback` } }));
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
+    expect(screen.queryByText('Continue with Google')).toBeNull();
+    expect(screen.queryByText('Continue with Apple')).toBeNull();
+    expect(screen.queryByLabelText('Phone number')).toBeNull();
   });
 });
