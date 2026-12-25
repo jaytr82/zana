@@ -30,7 +30,7 @@ The first release establishes the chart, artist profiles and verification, music
 - Suspicious listening, automated voting, duplicate accounts, and coordinated manipulation can be detected and queued for administrator investigation. The exact detection thresholds and vote limits are not fixed by discovery and must be set through research and policy configuration.
 - A paid promotion, sponsorship, subscription, or advertising payment cannot purchase or secretly alter an official chart position. Sponsored content and paid placements are clearly labelled and visually distinguishable from earned chart positions.
 - Product interface text supports English, Shona, and Ndebele at launch, with an architecture that can support additional languages later.
-- Authentication supports email/password, phone with one-time code, Google, and Apple sign-in, subject to provider availability and platform requirements.
+- The first release supports email/password authentication through Supabase. Phone one-time codes and Google/Apple sign-in are deferred to a later release.
 - Full playback is available only for music ZANA is authorized to host or play. Other entries can link to authorized external services. Uploaded audio and artwork are stored only for permitted uses.
 - The first release works for the Zimbabwe launch market and remains accessible to international listeners, who may listen, follow artists, vote, view rankings, and share music.
 
@@ -49,7 +49,7 @@ The first release establishes the chart, artist profiles and verification, music
 11. As a listener, I want to discover artists and songs through curated features as well as chart rankings, so that ZANA can surface music beyond the current top positions.
 12. As a listener, I want to use ZANA in English, Shona, or Ndebele, so that I can use the service in a preferred launch language.
 13. As a listener, I want the same core chart and discovery experience on web, Android, and iOS, so that I can use ZANA on my preferred device.
-14. As a listener, I want to create an account with email, phone OTP, Google, or Apple, so that I can choose a convenient sign-in method.
+14. As a listener, I want to create an account and sign in with email and password, so that I can use ZANA with the basic Supabase authentication flow. (Phone OTP and Google/Apple sign-in are later release options.)
 15. As a listener, I want to follow artists, save songs, create playlists, and share music, so that I can keep and circulate music I enjoy. (Later release; may be phased.)
 16. As a listener, I want to follow other listeners and comment on songs or artist updates with moderation and privacy controls, so that I can participate in a safe music community. (Later release; may be phased.)
 17. As an artist, I want to register and create a basic profile before verification, so that joining ZANA does not depend on prior approval.
@@ -141,7 +141,7 @@ The first release establishes the chart, artist profiles and verification, music
 - Mobile: React Native with Expo for Android and iOS.
 - Web: Next.js.
 - Backend: Supabase, including PostgreSQL, Supabase Auth, Supabase Storage for authorized assets, and Edge Functions for trusted business logic.
-- Authentication methods: email/password, phone OTP, Google, and Apple.
+- First-release authentication method: Supabase email/password. Phone OTP and Google/Apple are deferred.
 - Chart scoring, vote/listen acceptance, fraud-sensitive decisions, and administrative corrections must execute behind trusted server-side boundaries, not be trusted to a client application.
 - Website, Android, and iOS clients use consistent product rules and support English, Shona, and Ndebele. Platform-specific UI behavior may differ while preserving the same permissions and chart results.
 

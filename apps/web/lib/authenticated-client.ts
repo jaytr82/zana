@@ -6,5 +6,5 @@ export async function getAuthenticatedClient() {
   if (!supabase) return { response: NextResponse.json({ error: 'Authentication is not configured.' }, { status: 503 }) };
   const { data, error } = await supabase.auth.getClaims();
   if (error || !data?.claims?.sub) return { response: NextResponse.json({ error: 'Authentication required.' }, { status: 401 }) };
-  return { supabase, userId: data.claims.sub };
+  return { supabase, userId: data.claims.sub, claims: data.claims };
 }

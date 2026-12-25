@@ -55,7 +55,7 @@ describe('web account', () => {
     await waitFor(() => expect(screen.getByLabelText('Email')).toBeTruthy());
   });
 
-  it('offers email and password as the available account methods', () => {
+  it('offers email and password as the current account methods', () => {
     render(<AccountPage />);
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
